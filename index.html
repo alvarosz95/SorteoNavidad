@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amigo Secreto Navideño</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="nieve"></div>
+
+  <header>
+    <h1>🎄 Amigo Secreto Familiar 🎁</h1>
+    <p>Escribe tus tres deseos para que tu amigo secreto acierte con tu regalo.</p>
+  </header>
+
+  <main>
+    <form id="formulario">
+      <div class="fila">
+        <input name="nombre" placeholder="Nombre" required maxlength="40">
+        <input name="apellido" placeholder="Apellido" required maxlength="40">
+      </div>
+
+      <div id="deseos"></div>
+
+      <button type="submit">Guardar mis deseos 🎅</button>
+      <p id="mensaje"></p>
+    </form>
+
+    <h2>Lista de deseos de la familia</h2>
+    <section id="tarjetas"></section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
