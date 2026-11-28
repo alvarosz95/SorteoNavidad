@@ -3,7 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 // La service_role key solo vive en el servidor (variables de entorno de Vercel)
 const supabase = createClient(
   process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY,
+  process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY,
   { auth: { persistSession: false } }
 );
 
