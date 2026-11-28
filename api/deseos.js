@@ -1,11 +1,11 @@
-import { Redis } from '@upstash/redis';
+import { createClient } from '@supabase/supabase-js';
 
-const redis = new Redis({
-  url: process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL,
-  token: process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN
-});
-
-const CLAVE = 'amigo-secreto-2026';
+// La service_role key solo vive en el servidor (variables de entorno de Vercel)
+const supabase = createClient(
+  process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL,
+  process.env.SUPABASE_SERVICE_ROLE_KEY,
+  { auth: { persistSession: false } }
+);
 
 function texto(valor, maximo) {
   return typeof valor === 'string' ? valor.trim().slice(0, maximo) : '';
@@ -34,9 +34,13 @@ function crearId(nombre, apellido) {
 export default async function handler(req, res) {
   try {
     if (req.method === 'GET') {
-      const datos = (await redis.hgetall(CLAVE)) || {};
-      const personas = Object.values(datos)
-        .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+      const { data, error } = await supabase
+        .from('personas')
+        .select('nombre, apellido, deseos(descripcion, talla, link)')
+        .order('orden', { referencedTable: 'deseos' });
+      if (error) throw error;
+
+      const personas = data.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
       return res.status(200).json(personas);
     }
 
@@ -55,7 +59,13 @@ export default async function handler(req, res) {
         return res.status(400).json({ error: 'Completa tu nombre, apellido y los tres deseos.' });
       }
 
-      await redis.hset(CLAVE, { [crearId(nombre, apellido)]: { nombre, apellido, deseos } });
+      const { error } = await supabase.rpc('guardar_deseos', {
+        p_id: crearId(nombre, apellido),
+        p_nombre: nombre,
+        p_apellido: apellido,
+        p_deseos: deseos
+      });
+      if (error) throw error;
       return res.status(201).json({ ok: true });
     }
 
