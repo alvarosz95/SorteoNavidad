@@ -33,6 +33,18 @@ form {
   gap: 1rem;
 }
 
+.nota {
+  max-width: 500px;
+  margin: 0 auto 1rem;
+  padding: .8rem 1.2rem;
+  text-align: center;
+  font-size: 1.1rem;
+  background: #f4c542;
+  color: #6b0f16;
+  border-radius: 999px;
+}
+.nota strong { font-size: 1.25rem; }
+
 .fila { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 
 fieldset {
