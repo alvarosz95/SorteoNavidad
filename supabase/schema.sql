@@ -1,7 +1,5 @@
--- Ejecutar una sola vez en Supabase → SQL Editor → New query → Run
-
 create table if not exists personas (
-  id         text primary key,            -- "jose perez" (sin acentos, minúsculas)
+  id         text primary key,
   nombre     text not null,
   apellido   text not null,
   creado_en  timestamptz not null default now(),
@@ -17,13 +15,9 @@ create table if not exists deseos (
   primary key (persona_id, orden)
 );
 
--- Seguridad: con RLS activo y sin políticas, nadie puede leer ni escribir
--- usando la clave pública (anon). Solo la API de Vercel, que usa la
--- service_role key, tiene acceso.
 alter table personas enable row level security;
 alter table deseos   enable row level security;
 
--- Guarda (o reemplaza) a una persona y sus 3 deseos en una sola transacción
 create or replace function guardar_deseos(
   p_id text, p_nombre text, p_apellido text, p_deseos jsonb
 ) returns void

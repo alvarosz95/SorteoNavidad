@@ -71,6 +71,16 @@ button:disabled { opacity: .6; cursor: wait; }
 
 h2 { text-align: center; color: #f4c542; margin-top: 2.5rem; }
 
+#buscador {
+  display: block;
+  max-width: 500px;
+  margin: 0 auto 1.5rem;
+  padding: .9rem 1.2rem;
+  border: 3px solid #f4c542;
+  border-radius: 999px;
+  font-size: 1.1rem;
+}
+
 #tarjetas {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));

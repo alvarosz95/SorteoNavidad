@@ -1,6 +1,4 @@
 import { createClient } from '@supabase/supabase-js';
-
-// La service_role key solo vive en el servidor (variables de entorno de Vercel)
 const supabase = createClient(
   process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL,
   process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY,
@@ -21,8 +19,6 @@ function linkValido(valor) {
     return '';
   }
 }
-
-// Quita acentos y espacios extra para que "José Pérez" y "jose perez" sean la misma persona
 function crearId(nombre, apellido) {
   return `${nombre} ${apellido}`
     .normalize('NFD')
